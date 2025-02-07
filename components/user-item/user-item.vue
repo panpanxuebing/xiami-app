@@ -1,7 +1,7 @@
 <template>
 	<view class="userItem">
 		<view class="left">
-			<uni-icons :type="iconType" size="18"></uni-icons>
+			<uni-icons class="icon" :type="iconType" size="18" color="#28b389"></uni-icons>
 			<text class="text">{{ title }}</text>
 		</view>
 		<view class="right">
@@ -44,16 +44,13 @@ defineProps({
 	position: relative;
 	
 	&:last-child {
-		border-bottom: none;
+		border-bottom: 0;
 	}
 	
 	.left {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		:deep(.uni-icons) {
-			color: $brand-theme-color !important;
-		}
 		.text {
 			color: #666;
 			font-size: 28rpx;
