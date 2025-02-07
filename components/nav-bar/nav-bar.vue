@@ -4,7 +4,7 @@
 			<view class="statusBar" :style="{height: statusBarHeight + 'px'}"></view>
 			<view class="titleBar" :style="{height: titleHeight ? titleHeight + 'px' : '64rpx'}">
 				<view class="title">
-					分类
+					{{ title }}
 				</view>
 				<view class="search">
 					<uni-icons class="icon" type="search" color="#888"></uni-icons>
@@ -18,6 +18,14 @@
 
 <script setup>
 import { getStatusBarHeight, getTitleBarHeight, geteBarHeight } from '@/utils/system.js'
+
+defineProps({
+	title: {
+		type: String,
+		default: ''
+	}
+})
+
 const statusBarHeight = getStatusBarHeight()
 const titleHeight = getTitleBarHeight();
 const fillHeight = geteBarHeight()
@@ -30,7 +38,7 @@ const fillHeight = geteBarHeight()
 		position: fixed;
 		top: 0;
 		left: 0;
-		z-index: 10;
+		z-index: 100;
 		width: 100%;
 		background:
 			linear-gradient(to bottom, transparent, #fff 400rpx),

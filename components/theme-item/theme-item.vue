@@ -33,7 +33,6 @@
 .box {
 	width: 220rpx;
 	height: 340rpx;
-	margin-bottom: 15rpx;
 	position: relative;
 	background: #fff;
 	border-radius: 15rpx;

@@ -1,7 +1,7 @@
 <template>
-	<view class="homeLayout">
+	<view class="homeLayout bg">
 		<!-- 导航栏 -->
-		<nav-bar></nav-bar>
+		<nav-bar title="推荐"></nav-bar>
 		<!-- banner -->
 		<view class="banner">
 			<swiper
@@ -26,7 +26,7 @@
 		<!-- 通知 -->
 		<view class="notice">
 			<view class="sound">
-				<uni-icons type="sound" size="18" color="#1BAC81"></uni-icons>
+				<uni-icons type="sound" size="18"></uni-icons>
 				<text>公告</text>
 			</view>
 			<view class="center">
@@ -52,7 +52,7 @@
 		<view class="daily">
 			<common-title title="每日推荐">
 				<view class="calendar">
-					<uni-icons class="icon" type="calendar" size="18" color="#13B27C"></uni-icons>
+					<uni-icons class="icon" type="calendar" size="18"></uni-icons>
 					<!-- <text>6号</text> -->
 					<uni-dateformat :date="Date.now()" format="d号"></uni-dateformat>
 				</view>
@@ -72,7 +72,6 @@
 			<view class="content">
 				<theme-item v-for="item in 8" :key="item"></theme-item>
 				<theme-item :more="true"></theme-item>
-				
 			</view>
 		</view>
 	</view>
@@ -99,10 +98,7 @@
 	.banner {
 		width: 100%;
 		height: 343rpx;
-		margin: 30rpx 0;
-		// background:
-		// 	linear-gradient(to bottom, transparent, #fff 400rpx),
-		// 	linear-gradient(to right, #beecd8 20%, #f4e2d8);
+		padding: 30rpx 0;
 		.swiper {
 			width: 100%;
 			height: 100%;
@@ -133,8 +129,11 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			color: #1BAC81;
+			color: $brand-theme-color;
 			font-weight: 600;
+			:deep(.uni-icons) {
+				color: $brand-theme-color !important;
+			}
 		}
 		.center {
 			flex: 1;
@@ -164,12 +163,13 @@
 	}
 	.daily {
 		.calendar {
-			color: #13B27C;
+			color: $brand-theme-color;
 			font-size: 22rpx;
 			display: flex;
 			align-items: center;
-			.icon {
+			:deep(.uni-icons) {
 				margin-right: 5rpx;
+				color: $brand-theme-color !important;
 			}
 		}
 		.content {
