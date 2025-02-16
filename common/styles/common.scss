@@ -6,3 +6,9 @@ view, swiper, swiper-item {
 		linear-gradient(to bottom, transparent, #fff 400rpx),
 		linear-gradient(to right, #beecd8 20%, #f4e2d8);
 }
+
+.center {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}

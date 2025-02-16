@@ -25,7 +25,7 @@
 	align-items: center;
 	padding: 30rpx;
 	.left {
-		font-size: 34rpx;
+		font-size: 40rpx;
 		// font-weight: 600;
 		font-size: #000;
 	}

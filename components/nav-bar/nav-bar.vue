@@ -50,7 +50,7 @@ const fillHeight = geteBarHeight()
 			padding: 0 30rpx;
 		}
 		.title {
-			font-size: 40rpx;
+			font-size: 44rpx;
 			color: #000;
 			font-weight: 700;
 		}

@@ -1,21 +1,22 @@
 <template>
 	<view class="theme-item">
-		<view class="box" v-if="!props.more">
-			<image class="pic" src="/common/images/classify1.jpg" mode="aspectFill"></image>
-			<view class="info">
-				16天前更新
+		<view class="box" v-if="!props.more" @click="themeClick">
+			<image class="pic" :src="image.picurl" mode="aspectFill"></image>
+			<view class="info" v-if="Date.now() - image.updateTime < 60 * 86400000">
+				<uni-dateformat :date="image.updateTime" :threshold="[0,60 * 86400000]"></uni-dateformat>更新
+				<!-- <uni-dateformat :date="image.updateTime" :threshold="[60000,3600000]"></uni-dateformat> -->
 			</view>
 			<view class="mask">
-				明星美女
+				{{ image.name }}
 			</view>
 		</view>
-		<view class="box more-box" v-else>
+		<navigator url="/pages/classify/classify" open-type="reLaunch" class="box more-box" v-else>
 			<image src="/common/images/more.jpg" mode="aspectFill"></image>
 			<view class="mask">
 				<uni-icons type="more-filled" size="30" color="#fff"></uni-icons>
 				<view class="text">更多</view>
 			</view>
-		</view>
+		</navigator>
 	</view>
 </template>
 
@@ -24,8 +25,19 @@
 		more: {
 			type: Boolean,
 			default: false
+		},
+		image: {
+			type: Object,
+			default: () => ({})
 		}
 	})
+	
+	const themeClick = () => {
+		const { name, _id } = props.image
+		uni.navigateTo({
+			url: `/pages/classify/classifyList?title=${name}&classid=${_id}`
+		})
+	}
 </script>
 
 <style lang="scss" scoped>
@@ -35,7 +47,7 @@
 	height: 340rpx;
 	position: relative;
 	background: #fff;
-	border-radius: 15rpx;
+	border-radius: 20rpx;
 	overflow: hidden;
 	
 	.info {

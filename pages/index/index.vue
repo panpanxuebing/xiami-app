@@ -12,14 +12,8 @@
 				indicator-color="rgba(255, 255, 255, 0.2 )"
 				indicator-active-color="#fff"
 			>
-				<swiper-item class="swiper-item">
-					<image src="/common/images/banner1.jpg" mode="scaleToFill"></image>
-				</swiper-item>
-				<swiper-item class="swiper-item">
-					<image src="/common/images/banner2.jpg" mode="scaleToFill"></image>
-				</swiper-item>
-				<swiper-item class="swiper-item">
-					<image src="/common/images/banner3.jpg" mode="scaleToFill"></image>
+				<swiper-item class="swiper-item" v-for="item in bannerImages" :key="item._id">
+					<image :src="item.picurl" mode="scaleToFill"></image>
 				</swiper-item>
 			</swiper>
 		</view>
@@ -29,20 +23,14 @@
 				<uni-icons type="sound" size="18"></uni-icons>
 				<text>公告</text>
 			</view>
-			<view class="center">
+			<view class="content">
 				<swiper
 					:autoplay="true"
 					circular
 					vertical
 				>
-					<swiper-item class="swiper-item">
-						<text class="text">咸虾米壁纸，版权公告</text>
-					</swiper-item>
-					<swiper-item>
-						<text class="text">欢迎关注咸虾米圈子公众号，获取UP主咸虾米最新动态。</text>
-					</swiper-item>
-					<swiper-item class="swiper-item">
-						<text class="text">常见问题，自行排查</text>
+					<swiper-item class="swiper-item" v-for="item in noticeList" :key="item._id">
+						<text class="text">{{ item.title }}</text>
 					</swiper-item>
 				</swiper>
 			</view>
@@ -59,8 +47,8 @@
 			</common-title>
 			<view class="content">
 				<scroll-view class="scroll-view" scroll-x>
-					<view class="scroll-view-item" v-for="item in 8" :key="item">
-						<image class="pic" src="/common/images/preview1.jpg" mode="aspectFill" :webp="true"></image>
+					<view class="scroll-view-item" v-for="(item, index) in dailyImages" :key="item._id">
+						<image class="pic" :src="item.smallPicurl" mode="aspectFill" :webp="true" @click="handleDailyClick(index, item._id)"></image>
 					</view>
 				</scroll-view>
 			</view>
@@ -70,7 +58,7 @@
 				<text class="more">More+</text>
 			</common-title>
 			<view class="content">
-				<theme-item v-for="item in 8" :key="item"></theme-item>
+				<theme-item v-for="item in classifyImages" :key="item._id" :image="item"></theme-item>
 				<theme-item :more="true"></theme-item>
 			</view>
 		</view>
@@ -78,20 +66,43 @@
 </template>
 
 <script setup>
+	import { getBanner, getDaily, getClassify, getNotice } from '../../utils/request.js'
 	
-	// import { ref } from 'vue'
+	const bannerImages = ref([])
+	const dailyImages = ref([])
+	const classifyImages = ref([])
+	const noticeList = ref([])
 	
-	// const bannerImages = ref([])
+	const initData = () => {
+		getBanner().then((res) => {
+			bannerImages.value = res.data
+		});
+		
+		getDaily().then(res => {
+			dailyImages.value = res.data
+		})
+		
+		getClassify({
+			select: true
+		}).then((res) => {
+			classifyImages.value = res.data
+		})
+		
+		getNotice({
+			select: true
+		}).then(res => {
+			noticeList.value = res.data
+		})
+	}
 	
-	// uni.request({
-	// 	url: 'https://tea.qingnian8.com/api/bizhi/homeBanner',
-	// }).then((res) => {
-	// 	console.log(res)
-	// 	if (res.data.errCode === 0) {
-	// 		bannerImages.value = res.data.data;
-	// 		console.log(bannerImages.value)
-	// 	}
-	// })
+	const handleDailyClick = (index, id) => {
+		uni.setStorageSync('wallList', dailyImages.value)
+		uni.navigateTo({
+			url: `/pages/classify/classifyDetail?current=${index}&id=${id}`
+		})
+	}
+	
+	initData();
 </script>
 
 <style lang="scss" scoped>
@@ -119,7 +130,7 @@
 	.notice {
 		width: 690rpx;
 		height: 80rpx;
-		margin: 0 auto;
+		margin: 0 auto 30rpx;
 		font-size: 28rpx;
 		background: #F9F9F9;
 		border-radius: 80rpx;
@@ -135,7 +146,7 @@
 				color: $brand-theme-color !important;
 			}
 		}
-		.center {
+		.content {
 			flex: 1;
 			swiper {
 				// width: 100%;
@@ -151,6 +162,7 @@
 					overflow: hidden;
 					margin-left: 45rpx;
 					display: inline-block;
+					color: #666;
 				}
 			}
 		}
@@ -162,9 +174,10 @@
 		}
 	}
 	.daily {
+		margin-bottom: 30rpx;
 		.calendar {
 			color: $brand-theme-color;
-			font-size: 22rpx;
+			font-size: 28rpx;
 			display: flex;
 			align-items: center;
 			:deep(.uni-icons) {
@@ -198,6 +211,7 @@
 		}
 	}
 	.theme {
+		margin-bottom: 30rpx;
 		.more {
 			font-size: 32rpx;
 			color: #888;
