@@ -124,6 +124,7 @@ import { searchWall } from '../../utils/request.js'
 }
 :deep(.uni-searchbar) {
 	padding: 0 !important;
+	margin-bottom: 30rpx;
 }
 .search-w {
 	.title {

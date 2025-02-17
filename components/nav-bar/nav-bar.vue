@@ -2,19 +2,17 @@
 	<view class="layout">
 		<view class="navBar">
 			<view class="statusBar" :style="{height: statusBarHeight + 'px'}"></view>
-			<view class="titleBar" :style="{height: titleHeight ? titleHeight + 'px' : '64rpx'}">
+			<view class="titleBar" :style="{height: titleHeight ? titleHeight + 'px' : '96rpx'}">
 				<view class="title">
 					{{ title }}
 				</view>
-				<navigator url="/pages/search/search">
-					<view class="search">
-							<uni-icons class="icon" type="search" color="#888"></uni-icons>
-							<text class="text">搜索</text>
-					</view>
-				</navigator>
+				<view class="search" @click="seachClick">
+						<uni-icons class="icon" type="search" color="#888"></uni-icons>
+						<text class="text">搜索</text>
+				</view>
 			</view>
 		</view>
-		<view class="fill" :style="{height: fillHeight ? fillHeight + 'px' : '64rpx'}"></view>
+		<view class="fill" :style="{height: fillHeight ? fillHeight + 'px' : '96rpx'}"></view>
 	</view>
 </template>
 
@@ -31,6 +29,12 @@ defineProps({
 const statusBarHeight = getStatusBarHeight()
 const titleHeight = getTitleBarHeight();
 const fillHeight = geteBarHeight()
+
+const seachClick = () => {
+	uni.navigateTo({
+		url: '/pages/search/search'
+	})
+}
 </script>
 
 <style lang="scss" scoped>
