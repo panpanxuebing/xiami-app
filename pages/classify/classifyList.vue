@@ -6,40 +6,34 @@
 			</view>
 		</view>
 		<view class="more center">
-			<uni-load-more :status="status" :contentText="contentText[status]"></uni-load-more>
+			<uni-load-more :status="status"></uni-load-more>
 		</view>
 	</view>
 </template>
 
 <script setup>
-	import { getWallList } from '../../utils/request'
+	import { getWallList, getuserWall } from '../../utils/request'
 	
 	const wallList = ref([])
-	const classid = ref('')
 	const pageSize = ref('12')
 	const pageNum = ref(1)
 	const status = ref('more')
-	const contentText = {
-		more: '查看更多',
-		loading: '加载中',
-		nomore: '没有更多了'
-	}
+	const queryParams = {}
 
-	const getData = () => {
+	const getData = async () => {
 		status.value = 'loading'
-		getWallList({
-			classid: classid.value,
-			pageSize: pageSize.value,
-			pageNum: pageNum.value,
-		}).then((res) => {
-			wallList.value = [...wallList.value, ...res.data]
-			if (wallList.value.length >= res.total) {
-				status.value = 'nomore'
-			} else {
-				status.value = 'more'
-			}
-			uni.setStorageSync('wallList', wallList.value)
-		})
+		queryParams.pageSize = pageSize.value
+		queryParams.pageNum = pageNum.value
+		let res;
+		if (queryParams.classid) res = await getWallList(queryParams)
+		if (queryParams.type) res = await getuserWall(queryParams)
+		wallList.value = [...wallList.value, ...res.data]
+		if (pageSize.value > res.data.length) {
+			status.value = 'nomore'
+		} else {
+			status.value = 'more'
+		}
+		uni.setStorageSync('wallList', wallList.value)
 	}
 	
 	const handleClick = (index, id) => {
@@ -50,9 +44,14 @@
 	
 	onLoad((e) => {
 		uni.setNavigationBarTitle({
-			title: e.title
+			title: e.name
 		})
-		classid.value = e.classid
+		if (e.id) {
+			queryParams.classid = e.id
+		}
+		if (e.type) {
+			queryParams.type = e.type
+		}
 		getData()
 	})
 	

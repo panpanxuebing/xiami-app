@@ -12,7 +12,7 @@
 				indicator-color="rgba(255, 255, 255, 0.2 )"
 				indicator-active-color="#fff"
 			>
-				<swiper-item class="swiper-item" v-for="item in bannerImages" :key="item._id">
+				<swiper-item class="swiper-item" v-for="item in bannerImages" :key="item._id" @click="bannerClick(item)">
 					<image :src="item.picurl" mode="scaleToFill"></image>
 				</swiper-item>
 			</swiper>
@@ -93,6 +93,14 @@
 		}).then(res => {
 			noticeList.value = res.data
 		})
+	}
+	
+	const bannerClick = (item) => {
+		if (item.target === 'self') {
+			uni.navigateTo({
+				url: `/pages/classify/classifyList?${item.url}`
+			})
+		}
 	}
 	
 	const handleDailyClick = (index, id) => {

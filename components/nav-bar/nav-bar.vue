@@ -6,10 +6,12 @@
 				<view class="title">
 					{{ title }}
 				</view>
-				<view class="search">
-					<uni-icons class="icon" type="search" color="#888"></uni-icons>
-					<text class="text">搜索</text>
-				</view>
+				<navigator url="/pages/search/search">
+					<view class="search">
+							<uni-icons class="icon" type="search" color="#888"></uni-icons>
+							<text class="text">搜索</text>
+					</view>
+				</navigator>
 			</view>
 		</view>
 		<view class="fill" :style="{height: fillHeight ? fillHeight + 'px' : '64rpx'}"></view>

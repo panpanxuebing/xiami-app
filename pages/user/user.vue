@@ -5,39 +5,37 @@
 				<view class="logo">
 					<image class="pic" src="/static/logo.png" mode="aspectFit"></image>
 				</view>
-				<view class="ip">119.163.181.226</view>
-				<view class="address">来自：山东</view>
+				<view class="ip">{{ userInfo.IP }}</view>
+				<view class="address">来自：{{ userInfo?.address?.city }}</view>
 			</view>
 			<view class="userList mb-50">
-				<!-- <user-item iconType="download-filled" title="我的下载" :count="0" showCount></user-item> -->
-				<view class="userItem">
+				<view class="userItem" @click="handleView('我的下载', 'download')">
 					<view class="left">
-						<uni-icons class="icon" type="download-filled" size="18"></uni-icons>
+						<uni-icons class="icon" type="download-filled" size="20"></uni-icons>
 						<text class="text">我的下载</text>
 					</view>
 					<view class="right">
-						<text class="num">0</text>
-						<uni-icons class="arrow" type="right" size="18" color="#A9A9A9"></uni-icons>
+						<text class="num">{{ userInfo.downloadSize }}</text>
+						<uni-icons class="arrow" type="right" size="15" color="#A9A9A9"></uni-icons>
 					</view>
 				</view>
-				<view class="userItem">
+				<view class="userItem" @click="handleView('我的评分', 'score')">
 					<view class="left">
-						<uni-icons class="icon" type="star-filled" size="18"></uni-icons>
+						<uni-icons class="icon" type="star-filled" size="20"></uni-icons>
 						<text class="text">我的评分</text>
 					</view>
 					<view class="right">
-						<text class="num">0</text>
-						<uni-icons class="arrow" type="right" size="18" color="#A9A9A9"></uni-icons>
+						<text class="num">{{ userInfo.scoreSize }}</text>
+						<uni-icons class="arrow" type="right" size="15" color="#A9A9A9"></uni-icons>
 					</view>
 				</view>
 				<view class="userItem">
 					<view class="left">
-						<uni-icons class="icon" type="chatboxes-filled" size="18"></uni-icons>
+						<uni-icons class="icon" type="chatboxes-filled" size="20"></uni-icons>
 						<text class="text">联系客服</text>
 					</view>
 					<view class="right">
-						<text class="num">0</text>
-						<uni-icons class="arrow" type="right" size="18" color="#A9A9A9"></uni-icons>
+						<uni-icons class="arrow" type="right" size="15" color="#A9A9A9"></uni-icons>
 					</view>
 					<!-- #ifdef MP -->
 						<button class="contactBtn" open-type="contact">联系客服</button>
@@ -51,20 +49,20 @@
 			<view class="userList">
 				<view class="userItem">
 					<view class="left">
-						<uni-icons class="icon" type="notification-filled" size="18"></uni-icons>
+						<uni-icons class="icon" type="notification-filled" size="20"></uni-icons>
 						<text class="text">订阅更新</text>
 					</view>
 					<view class="right">
-						<uni-icons class="arrow" type="right" size="18" color="#A9A9A9"></uni-icons>
+						<uni-icons class="arrow" type="right" size="15" color="#A9A9A9"></uni-icons>
 					</view>
 				</view>
 				<view class="userItem">
 					<view class="left">
-						<uni-icons class="icon" type="flag-filled" size="18"></uni-icons>
+						<uni-icons class="icon" type="flag-filled" size="20"></uni-icons>
 						<text class="text">常见问题</text>
 					</view>
 					<view class="right">
-						<uni-icons class="arrow" type="right" size="18" color="#A9A9A9"></uni-icons>
+						<uni-icons class="arrow" type="right" size="15" color="#A9A9A9"></uni-icons>
 					</view>
 				</view>
 			</view>
@@ -73,9 +71,28 @@
 </template>
 
 <script setup>
+	import { getUserInfo } from '../../utils/request';
+	
+	const userInfo = ref({})
+	const wallList = ref([])
+	
+	onShow(() => {
+		getUserInfo().then((res) => {
+			console.log(res)
+			userInfo.value = res.data
+		})
+	})
+	
+	
 	const contactClick = () => {
 		uni.makePhoneCall({
 			phoneNumber: '123456'
+		})
+	}
+	
+	const handleView = (name, type) => {
+		uni.navigateTo({
+			url: `/pages/classify/classifyList?name=${name}&type=${type}`
 		})
 	}
 </script>
@@ -143,7 +160,7 @@
 				justify-content: center;
 				.num {			
 					color: #999;
-					font-size: 22rpx;
+					font-size: 28rpx;
 					margin-right: 10rpx;
 				}
 			}

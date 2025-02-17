@@ -35,7 +35,7 @@
 	const themeClick = () => {
 		const { name, _id } = props.image
 		uni.navigateTo({
-			url: `/pages/classify/classifyList?title=${name}&classid=${_id}`
+			url: `/pages/classify/classifyList?name=${name}&id=${_id}`
 		})
 	}
 </script>

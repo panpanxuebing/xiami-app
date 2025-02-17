@@ -28,8 +28,8 @@
 						<uni-icons type="info" size="24"></uni-icons>
 						<text class="text">信息</text>
 					</view>
-					<view class="item score">
-						<uni-icons type="star" size="24" @click="openPop('score')"></uni-icons>
+					<view class="item score" @click="openPop('score')">
+						<uni-icons type="star" size="24"></uni-icons>
 						<text class="text">{{ details?.score }}分</text>
 					</view>
 					<view class="item download" @click="download">
@@ -90,7 +90,7 @@
 
 <script setup>
 import { computed, onMounted, warn } from 'vue'
-import { getWallDetail, setScore } from '../../utils/request'
+import { getWallDetail, setScore, downloadWall } from '../../utils/request'
 
 const current = ref(0)
 const popRef = ref(null)
@@ -160,62 +160,78 @@ const handleScore = () => {
 	})
 }
 
-const download = () => {
-	uni.getImageInfo({
-		src: details.value.picUrl,
-		success: (Image) => {
+const download = async () => {
+	// #ifdef H5
+		uni.showToast({
+			title: '请长按保存壁纸',
+			icon: 'none'
+		});
+	// #endif
+
+	// #ifndef H5
+		try {
+			const { classid, _id, picUrl } = details.value
 			uni.showLoading({
 				title: '下载中...',
+				mask: true
 			});
-			uni.saveImageToPhotosAlbum({
-				filePath: Image.path,
-				success: () => {
-					setTimeout(() => {
-						uni.hideLoading()
-						uni.showToast({
-							title: '保存成功，可去相册中查看',
-							icon: 'none',
-						})
-					}, 1000)
-				},
-				fail: (err) => {
-					// console.log(err)
-					uni.hideLoading()
-					if (err.errMsg == 'saveImageToPhotosAlbum:fail cancel') {
-						uni.showToast({
-							title: '保存失败，请重新点击下载',
-							icon: "none"
-						})
-						return;
-					}
-					if (err.errMsg === "saveImageToPhotosAlbum:fail auth deny") {
-						uni.showModal({
-							title: '提示',
-							content: '需要您授权保存相册',
-							showCancel: false,
-							success: () => {
-								uni.openSetting({
-									success: (setting) => {
-										if (setting.authSetting['scope.writePhotosAlbum']) {
-											uni.showToast({
-												title: '授权成功',
-												icon: 'none',
-											})
-										} else {
-											uni.showToast({
-												title: '授权失败',
-												icon: 'none',
-											})
-										}
-									},
+			await downloadWall({
+				classid: classid,
+				wallId: _id,
+			})
+			uni.getImageInfo({
+				src: picUrl,
+				success: (Image) => {
+					uni.saveImageToPhotosAlbum({
+						filePath: Image.path,
+						success: () => {
+							uni.hideLoading()
+							uni.showToast({
+								title: '保存成功，可去相册中查看',
+								icon: 'none',
+							})
+						},
+						fail: (err) => {
+							uni.hideLoading()
+							if (err.errMsg == 'saveImageToPhotosAlbum:fail cancel') {
+								uni.showToast({
+									title: '保存失败，请重新点击下载',
+									icon: "none"
 								})
 							}
-						})
-					}
-				}
-			});
-		},
-	})
+							if (err.errMsg === "saveImageToPhotosAlbum:fail auth deny") {
+								uni.showModal({
+									title: '提示',
+									content: '需要您授权保存相册',
+									showCancel: false,
+									success: () => {
+										uni.openSetting({
+											success: (setting) => {
+												if (setting.authSetting['scope.writePhotosAlbum']) {
+													uni.showToast({
+														title: '授权成功',
+														icon: 'none',
+													})
+												} else {
+													uni.showToast({
+														title: '授权失败',
+														icon: 'none',
+													})
+												}
+											},
+										})
+									}
+								})
+							}
+						}
+					});
+				},
+			})
+		} catch(err) {
+			console.log(err)
+			uni.hideLoading()
+		}
+	// #endif
 }
 </script>
 

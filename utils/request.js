@@ -85,3 +85,34 @@ export const setScore = (data) => {
 		data
 	})
 }
+
+// 下载
+export const downloadWall = (data) => {
+	return request({
+		url: '/downloadWall',
+		data
+	})
+}
+
+// 用户信息
+export const getUserInfo = (data) => {
+	return request({
+		url: '/userInfo',
+		data
+	})
+}
+
+// 用户壁纸信息
+export const getuserWall = (data) => {
+	return request({
+		url: '/userWallList',
+		data
+	})
+} 
+
+export const searchWall = (data) => {
+	return request({
+		url: '/searchWall',
+		data
+	})
+}
