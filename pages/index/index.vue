@@ -55,7 +55,9 @@
 		</view>
 		<view class="theme">
 			<common-title title="专题精选">
-				<text class="more">More+</text>
+				<navigator url="/pages/classify/classify" open-type="reLaunch">
+					<text class="more" @click="handleMore">More+</text>
+				</navigator>
 			</common-title>
 			<view class="content">
 				<theme-item v-for="item in classifyImages" :key="item._id" :image="item"></theme-item>
