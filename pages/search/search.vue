@@ -1,20 +1,22 @@
 <template>
 	<view class="layout">
-		<uni-search-bar class="search-bar" v-model.trim="searchValue" @confirm="handleSearch" @cancel="handleCancel" focus></uni-search-bar>
-		<view class="search-wrap" v-if="!wallList.length">
-			<view class="search-w latest-search" v-if="historyWords.length">
-				<view class="title">
-					<text class="text">最近搜索</text>
-					<uni-icons class="icon" type="trash" size="24" color="#333" @click="clearSearch"></uni-icons>
+		<view class="search-wrap">
+			<uni-search-bar class="search-bar" v-model.trim="searchValue" @confirm="handleSearch" @cancel="handleCancel" focus></uni-search-bar>
+			<view v-if="!wallList.length">
+				<view class="search-w latest-search" v-if="historyWords.length">
+					<view class="title">
+						<text class="text">最近搜索</text>
+						<uni-icons class="icon" type="trash" size="24" color="#333" @click="clearSearch"></uni-icons>
+					</view>
+					<view class="search-word">
+						<view class="word-item" v-for="word in historyWords" :key="word" @click="handleSelect(word)">{{ word }}</view>
+					</view>
 				</view>
-				<view class="search-word">
-					<view class="word-item" v-for="word in historyWords" :key="word" @click="handleSelect(word)">{{ word }}</view>
-				</view>
-			</view>
-			<view class="search-w hot-search">
-				<view class="title">热门搜索</view>
-				<view class="search-word">
-					<view class="word-item" v-for="word in hotWords" :key="word" @click="handleSelect(word)">{{ word }}</view>
+				<view class="search-w hot-search">
+					<view class="title">热门搜索</view>
+					<view class="search-word">
+						<view class="word-item" v-for="word in hotWords" :key="word" @click="handleSelect(word)">{{ word }}</view>
+					</view>
 				</view>
 			</view>
 		</view>
@@ -38,7 +40,7 @@
 
 <script setup>
 	import { onMounted } from 'vue'
-import { searchWall } from '../../utils/request.js'
+	import { searchWall } from '../../utils/request.js'
 	
 	const searchValue = ref('')
 	const historyWords = ref([])
@@ -119,12 +121,12 @@ import { searchWall } from '../../utils/request.js'
 </script>
 
 <style lang="scss" scoped>
-.layout {
+.search-wrap {
 	padding: 30rpx;
 }
 :deep(.uni-searchbar) {
 	padding: 0 !important;
-	margin-bottom: 30rpx;
+	// margin-bottom: 30rpx;
 }
 .search-w {
 	.title {
