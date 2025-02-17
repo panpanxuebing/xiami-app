@@ -127,7 +127,13 @@ const handleChange = (e) => {
 }
 
 const handleBack = () => {
-	uni.navigateBack()
+	uni.navigateBack({
+		fail: () => {
+			uni.reLaunch({
+				url: '/pages/index/index'
+			})
+		}
+	})
 }
 
 const openPop = (type) => {

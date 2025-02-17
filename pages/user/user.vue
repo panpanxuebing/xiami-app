@@ -46,7 +46,7 @@
 				</view>
 			</view>
 			
-			<view class="userList">
+			<!-- <view class="userList">
 				<view class="userItem">
 					<view class="left">
 						<uni-icons class="icon" type="notification-filled" size="20"></uni-icons>
@@ -65,7 +65,7 @@
 						<uni-icons class="arrow" type="right" size="15" color="#A9A9A9"></uni-icons>
 					</view>
 				</view>
-			</view>
+			</view> -->
 		</view>
 	</view>
 </template>

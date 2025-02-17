@@ -111,6 +111,20 @@
 	}
 	
 	initData();
+	
+	onShareAppMessage(() => {
+		return {
+			title: '咸虾米壁纸',
+			path: '/pages/index/index'
+		}
+	})
+	
+	onShareTimeline(() => {
+		return {
+			title: '咸虾米壁纸',
+			// path: '/pages/index/index'
+		}
+	})
 </script>
 
 <style lang="scss" scoped>
